@@ -21,6 +21,7 @@
     const setup=!!stream&&!!robotMarker&&!!arenaImage&&!running&&!finished;
     $('startBtn').disabled=!setup;$('pickMarkerBtn').disabled=!stream||running||finished;$('arenaBtn').disabled=!stream||running||finished;
     $('beginRecoveryBtn').disabled=!running||recoveryMode;$('recoverBtn').disabled=!running||!recoveryMode;$('manualFinishBtn').disabled=!running;$('dqBtn').disabled=!running;
+    $('reportBtn').disabled=!finished;$('csvBtn').disabled=!events.length;
     $('setupState').textContent=recoveryMode?'RECOVERY MODE Â· race clock continues':running?'Race clock is running':finished?'Run complete Â· reset to begin another':'Capture arena and select robot marker';
     if(!running&&!finished)$('runBadge').textContent=arenaImage&&robotMarker?'READY':'SETUP';
   }
